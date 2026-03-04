@@ -1,0 +1,10 @@
+{
+  "Apparel": 0,
+  "Auto Components": 1,
+  "Electrical and Electronics": 2,
+  "Food Processing": 3,
+  "Information Technology": 4,
+  "Logistics": 5,
+  "Medical and Pharmaceutical": 6,
+  "Tourism and Leisure": 7
+}

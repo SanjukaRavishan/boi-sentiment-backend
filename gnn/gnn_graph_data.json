@@ -1,0 +1,49 @@
+{
+  "num_nodes": 8,
+  "sector_labels": [
+    "Apparel",
+    "Auto Components",
+    "Electrical and Electronics",
+    "Food Processing",
+    "Information Technology",
+    "Logistics",
+    "Medical and Pharmaceutical",
+    "Tourism and Leisure"
+  ],
+  "edge_index": [
+    [0, 5], [5, 0],
+    [0, 3], [3, 0],
+    [1, 2], [2, 1],
+    [1, 5], [5, 1],
+    [2, 4], [4, 2],
+    [3, 5], [5, 3],
+    [3, 6], [6, 3],
+    [3, 7], [7, 3],
+    [4, 7], [7, 4],
+    [5, 7], [7, 5]
+  ],
+  "edge_weights": [
+    0.8, 0.8,
+    0.4, 0.4,
+    0.5, 0.5,
+    0.6, 0.6,
+    0.6, 0.6,
+    0.6, 0.6,
+    0.4, 0.4,
+    0.5, 0.5,
+    0.4, 0.4,
+    0.7, 0.7
+  ],
+  "edge_descriptions": [
+    "Apparel <-> Logistics: Garment exports need shipping/ports",
+    "Apparel <-> Food Processing: Both labor-intensive manufacturing",
+    "Auto Components <-> Electrical and Electronics: Manufacturing overlap",
+    "Auto Components <-> Logistics: Vehicle parts need shipping",
+    "Electrical and Electronics <-> IT: Technology sector overlap",
+    "Food Processing <-> Logistics: Food exports need shipping",
+    "Food Processing <-> Medical and Pharmaceutical: Health + agriculture overlap",
+    "Food Processing <-> Tourism and Leisure: Tourism drives food demand",
+    "IT <-> Tourism and Leisure: Digital tourism, online bookings",
+    "Logistics <-> Tourism and Leisure: Tourists use ports/airports/transport"
+  ]
+}

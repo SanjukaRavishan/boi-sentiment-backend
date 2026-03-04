@@ -1,0 +1,12 @@
+[
+  {"from": "Apparel", "to": "Logistics", "weight": 0.8},
+  {"from": "Apparel", "to": "Food Processing", "weight": 0.4},
+  {"from": "Auto Components", "to": "Electrical and Electronics", "weight": 0.5},
+  {"from": "Auto Components", "to": "Logistics", "weight": 0.6},
+  {"from": "Electrical and Electronics", "to": "Information Technology", "weight": 0.6},
+  {"from": "Food Processing", "to": "Logistics", "weight": 0.6},
+  {"from": "Food Processing", "to": "Medical and Pharmaceutical", "weight": 0.4},
+  {"from": "Food Processing", "to": "Tourism and Leisure", "weight": 0.5},
+  {"from": "Information Technology", "to": "Tourism and Leisure", "weight": 0.4},
+  {"from": "Logistics", "to": "Tourism and Leisure", "weight": 0.7}
+]

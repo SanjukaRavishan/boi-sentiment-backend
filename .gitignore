@@ -1,0 +1,26 @@
+# API keys and secrets
+.env
+
+# Auto-generated cache files
+last_tweet_ids.json
+newsapi_usage.json
+twitter_user_ids.json
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Large model files (share via Google Drive)
+models/
+
+# Large PyTorch files
+*.pt
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/

@@ -1,0 +1,9 @@
+,Apparel,Auto Components,Electrical and Electronics,Food Processing,Information Technology,Logistics,Medical and Pharmaceutical,Tourism and Leisure
+Apparel,0,0,0,1,0,1,0,0
+Auto Components,0,0,1,0,0,1,0,0
+Electrical and Electronics,0,1,0,0,1,0,0,0
+Food Processing,1,0,0,0,0,1,1,1
+Information Technology,0,0,1,0,0,0,0,1
+Logistics,1,1,0,1,0,0,0,1
+Medical and Pharmaceutical,0,0,0,1,0,0,0,0
+Tourism and Leisure,0,0,0,1,1,1,0,0
