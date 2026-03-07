@@ -101,8 +101,20 @@ def predict_next_week():
     if matrix is None:
         return None
 
+    # Calculate predicted week range from last input week
+    last_week = weeks[-1]  # e.g., "2026-03-02/2026-03-08"
+    try:
+        last_end_str = last_week.split("/")[1]  # "2026-03-08"
+        from datetime import datetime, timedelta
+        last_end = datetime.strptime(last_end_str, "%Y-%m-%d")
+        pred_start = last_end + timedelta(days=1)
+        pred_end = pred_start + timedelta(days=6)
+        predicted_week = f"{pred_start.strftime('%Y-%m-%d')}/{pred_end.strftime('%Y-%m-%d')}"
+    except:
+        predicted_week = "Next Week"
+
     # Build PyG Data object
-    x_tensor = torch.tensor(matrix.T, dtype=torch.float)  # (8, 4)
+    x_tensor = torch.tensor(matrix.T, dtype=torch.float)
 
     data = Data(
         x=x_tensor,
@@ -125,6 +137,7 @@ def predict_next_week():
     result = {
         "predictions": {},
         "input_weeks": weeks,
+        "predicted_week": predicted_week,
         "model_info": {
             "model": "SectorGCN",
             "direction_accuracy": training_info.get("direction_accuracy", 0),

@@ -1,0 +1,45 @@
+{
+  "seed": 42,
+  "results": [
+    {
+      "model": "Naive Baseline",
+      "mae": 0.4458887279033661,
+      "rmse": 0.6250340938568115,
+      "direction_acc": 39.04761904761905
+    },
+    {
+      "model": "Linear Regression",
+      "mae": 0.4292377233505249,
+      "rmse": 0.5446003675460815,
+      "direction_acc": 60.0
+    },
+    {
+      "model": "MLP",
+      "mae": 0.34948956966400146,
+      "rmse": 0.45556554198265076,
+      "direction_acc": 69.52380952380952
+    },
+    {
+      "model": "LSTM",
+      "mae": 0.3388162851333618,
+      "rmse": 0.4556615650653839,
+      "direction_acc": 72.38095238095238
+    },
+    {
+      "model": "GCN (Ours)",
+      "mae": 0.36591479182243347,
+      "rmse": 0.4665326774120331,
+      "direction_acc": 69.52380952380952
+    },
+    {
+      "model": "GAT (Graph Attention)",
+      "mae": 0.3738848865032196,
+      "rmse": 0.4706209897994995,
+      "direction_acc": 69.52380952380952
+    }
+  ],
+  "best_non_graph": "LSTM",
+  "best_graph": "GCN (Ours)",
+  "graph_improvement": -2.857142857142861,
+  "best_overall": "LSTM"
+}
