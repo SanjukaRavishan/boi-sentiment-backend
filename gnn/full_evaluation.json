@@ -1,0 +1,116 @@
+{
+  "seed": 42,
+  "dataset_size": {
+    "train": 102,
+    "test": 26
+  },
+  "results": [
+    {
+      "model": "LSTM",
+      "type": "Deep Learning",
+      "mae": 0.3388162851333618,
+      "rmse": 0.4556615650653839,
+      "direction_acc": 72.38095238095238
+    },
+    {
+      "model": "GRU",
+      "type": "Deep Learning",
+      "mae": 0.35161516070365906,
+      "rmse": 0.45526838302612305,
+      "direction_acc": 72.38095238095238
+    },
+    {
+      "model": "SVR",
+      "type": "Statistical",
+      "mae": 0.3669629395008087,
+      "rmse": 0.4730500280857086,
+      "direction_acc": 69.52380952380952
+    },
+    {
+      "model": "MLP",
+      "type": "Deep Learning",
+      "mae": 0.34948956966400146,
+      "rmse": 0.45556554198265076,
+      "direction_acc": 69.52380952380952
+    },
+    {
+      "model": "GCN (Ours)",
+      "type": "Graph Neural Network",
+      "mae": 0.36591479182243347,
+      "rmse": 0.4665326774120331,
+      "direction_acc": 69.52380952380952
+    },
+    {
+      "model": "Random Forest",
+      "type": "Ensemble",
+      "mae": 0.35867733530869206,
+      "rmse": 0.4718285774164603,
+      "direction_acc": 66.66666666666666
+    },
+    {
+      "model": "Moving Average",
+      "type": "Statistical",
+      "mae": 0.3833479583263397,
+      "rmse": 0.5049358606338501,
+      "direction_acc": 61.904761904761905
+    },
+    {
+      "model": "Linear Regression",
+      "type": "Statistical",
+      "mae": 0.4057026505470276,
+      "rmse": 0.521018922328949,
+      "direction_acc": 61.904761904761905
+    },
+    {
+      "model": "Naive Baseline",
+      "type": "Statistical",
+      "mae": 0.4458887279033661,
+      "rmse": 0.6250340938568115,
+      "direction_acc": 39.04761904761905
+    }
+  ],
+  "gcn_per_sector": {
+    "Apparel": {
+      "mae": 0.326,
+      "rmse": 0.4377,
+      "direction_acc": 71.4
+    },
+    "Auto Components": {
+      "mae": 0.3331,
+      "rmse": 0.4461,
+      "direction_acc": 66.7
+    },
+    "Electrical and Electronics": {
+      "mae": 0.4346,
+      "rmse": 0.5227,
+      "direction_acc": 83.3
+    },
+    "Food Processing": {
+      "mae": 0.4121,
+      "rmse": 0.5024,
+      "direction_acc": 66.7
+    },
+    "Information Technology": {
+      "mae": 0.2755,
+      "rmse": 0.3443,
+      "direction_acc": 72.7
+    },
+    "Logistics": {
+      "mae": 0.4784,
+      "rmse": 0.5626,
+      "direction_acc": 62.5
+    },
+    "Medical and Pharmaceutical": {
+      "mae": 0.2236,
+      "rmse": 0.3289,
+      "direction_acc": 28.6
+    },
+    "Tourism and Leisure": {
+      "mae": 0.4438,
+      "rmse": 0.5309,
+      "direction_acc": 78.9
+    }
+  },
+  "best_overall": "LSTM",
+  "gcn_rank": 5
+}

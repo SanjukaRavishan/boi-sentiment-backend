@@ -65,7 +65,7 @@ def get_user_id(username):
     resp = api_request_with_retry(f"{BASE_URL}/user/info", headers, {"userName": username})
 
     if resp.status_code != 200:
-        print(f"    ❌ User lookup failed: {resp.status_code}")
+        print(f"     Twitter lookup : {resp.status_code}")
         return None
 
     user_id = resp.json().get("data", {}).get("id")
@@ -87,7 +87,7 @@ def fetch_tweets_for_account(username, last_id=None):
     resp = api_request_with_retry(f"{BASE_URL}/user/last_tweets", headers, {"userId": user_id})
 
     if resp.status_code != 200:
-        print(f"    ❌ Fetch failed: {resp.status_code}")
+        print(f"    twitter Fetched : {resp.status_code}")
         return [], None
 
     tweets = resp.json().get("data", {}).get("tweets", [])

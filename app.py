@@ -28,7 +28,13 @@ client = MongoClient(mongo_uri)
 db = client["BOI"]
 tweets_collection = db["news_processed"]
 
-pipeline_status = {"running": False, "last_run": None, "message": ""}
+pipeline_status = {
+    "running": False, 
+    "last_run": None, 
+    "message": "",
+    "progress": 0,
+    "current_step": ""
+}
 
 print("Loading models...")
 label_map = ["negative", "neutral", "positive"]
@@ -81,21 +87,46 @@ def run_pipeline_async():
     global pipeline_status
     pipeline_status["running"] = True
     pipeline_status["message"] = "Pipeline is running..."
+    pipeline_status["progress"] = 0
+    pipeline_status["current_step"] = "Initializing"
+    
     try:
         from services.inference import fetch_and_store_tweets
         from services.newsapi_service import fetch_and_store_news
         from services.rss_service import fetch_and_store_rss
         from pipeline.run_pipeline import run_pipeline
+        
+        # Step 1: Fetch tweets (25%)
+        pipeline_status["progress"] = 5
+        pipeline_status["current_step"] = "Fetching tweets"
         fetch_and_store_tweets()
+        
+        # Step 2: Fetch news (50%)
+        pipeline_status["progress"] = 20
+        pipeline_status["current_step"] = "Fetching news"
         fetch_and_store_news()
+        
+        # Step 3: Fetch RSS (65%)
+        pipeline_status["progress"] = 35
+        pipeline_status["current_step"] = "Fetching RSS feeds"
         fetch_and_store_rss()
+        
+        # Step 4: Process and classify (90%)
+        pipeline_status["progress"] = 50
+        pipeline_status["current_step"] = "Processing and classifying"
         run_pipeline(
             tokenizer_sent=sent_tokenizer, model_sent=sent_model,
             label_map=label_map, tokenizer_sec=sector_tokenizer, model_sec=sector_model
         )
+        
+        # Complete
+        pipeline_status["progress"] = 100
+        pipeline_status["current_step"] = "Completed"
         pipeline_status["message"] = "Pipeline completed successfully"
         pipeline_status["last_run"] = datetime.utcnow().isoformat()
     except Exception as e:
+        pipeline_status["progress"] = 0
+        pipeline_status["current_step"] = "Error"
         pipeline_status["message"] = f"Pipeline error: {str(e)}"
         print(e)
     finally:
@@ -292,7 +323,7 @@ def get_sentiment_trend(period: str = Query("30d")):
 
 
 @app.get("/api/dashboard/news-by-sector")
-def get_news_by_sector(sector: str = Query(""), period: str = Query("all")):
+def get_news_by_sector(sector: str = Query(""), period: str = Query("all"), sentiment: str = Query(None)):
     if not sector:
         return {"news": [], "count": 0}
 
@@ -305,8 +336,13 @@ def get_news_by_sector(sector: str = Query(""), period: str = Query("all")):
     elif period == "30days":
         start = now - timedelta(days=30)
 
+    # Build query filter
+    query_filter = {"sector": sector}
+    if sentiment and sentiment in ["positive", "negative", "neutral"]:
+        query_filter["sentiment"] = sentiment
+
     all_docs = list(tweets_collection.find(
-        {"sector": sector},
+        query_filter,
         {"_id": 0, "text": 1, "title": 1, "url": 1, "sentiment": 1,
          "sentiment_score": 1, "sector": 1, "date": 1, "source": 1}
     ).sort("date", -1))

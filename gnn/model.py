@@ -1,5 +1,4 @@
 """
-Step 5: GNN Model Architecture
 GCN (Graph Convolutional Network) for sector sentiment prediction.
 
 Architecture:
