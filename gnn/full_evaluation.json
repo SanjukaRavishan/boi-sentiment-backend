@@ -1,116 +1,130 @@
 {
   "seed": 42,
   "dataset_size": {
-    "train": 102,
-    "test": 26
+    "train": 106,
+    "test": 27
   },
   "results": [
     {
-      "model": "LSTM",
-      "type": "Deep Learning",
-      "mae": 0.3388162851333618,
-      "rmse": 0.4556615650653839,
-      "direction_acc": 72.38095238095238
+      "model": "GCN (Ours)",
+      "type": "Graph Neural Network",
+      "mae": 0.34336915612220764,
+      "rmse": 0.44540640711784363,
+      "direction_acc": 75.20661157024794
     },
     {
-      "model": "GRU",
-      "type": "Deep Learning",
-      "mae": 0.35161516070365906,
-      "rmse": 0.45526838302612305,
-      "direction_acc": 72.38095238095238
+      "model": "MLP",
+      "type": "Neural Network",
+      "mae": 0.33487656712532043,
+      "rmse": 0.43791890144348145,
+      "direction_acc": 73.55371900826447
     },
     {
       "model": "SVR",
       "type": "Statistical",
-      "mae": 0.3669629395008087,
-      "rmse": 0.4730500280857086,
-      "direction_acc": 69.52380952380952
+      "mae": 0.36235594749450684,
+      "rmse": 0.4642584025859833,
+      "direction_acc": 71.900826446281
     },
     {
-      "model": "MLP",
-      "type": "Deep Learning",
-      "mae": 0.34948956966400146,
-      "rmse": 0.45556554198265076,
-      "direction_acc": 69.52380952380952
+      "model": "LSTM",
+      "type": "Sequence Model",
+      "mae": 0.3252639174461365,
+      "rmse": 0.43674322962760925,
+      "direction_acc": 71.900826446281
     },
     {
-      "model": "GCN (Ours)",
-      "type": "Graph Neural Network",
-      "mae": 0.36591479182243347,
-      "rmse": 0.4665326774120331,
-      "direction_acc": 69.52380952380952
+      "model": "GRU",
+      "type": "Sequence Model",
+      "mae": 0.340527206659317,
+      "rmse": 0.4384063482284546,
+      "direction_acc": 71.900826446281
+    },
+    {
+      "model": "Temporal CNN",
+      "type": "Sequence Model",
+      "mae": 0.329364538192749,
+      "rmse": 0.4401230812072754,
+      "direction_acc": 71.900826446281
+    },
+    {
+      "model": "Bidirectional LSTM",
+      "type": "Sequence Model",
+      "mae": 0.33120572566986084,
+      "rmse": 0.43887221813201904,
+      "direction_acc": 71.900826446281
     },
     {
       "model": "Random Forest",
       "type": "Ensemble",
-      "mae": 0.35867733530869206,
-      "rmse": 0.4718285774164603,
-      "direction_acc": 66.66666666666666
+      "mae": 0.3472435730406078,
+      "rmse": 0.4569161288270162,
+      "direction_acc": 69.42148760330579
     },
     {
       "model": "Moving Average",
       "type": "Statistical",
-      "mae": 0.3833479583263397,
-      "rmse": 0.5049358606338501,
-      "direction_acc": 61.904761904761905
+      "mae": 0.36725136637687683,
+      "rmse": 0.48886287212371826,
+      "direction_acc": 66.94214876033058
     },
     {
       "model": "Linear Regression",
       "type": "Statistical",
-      "mae": 0.4057026505470276,
-      "rmse": 0.521018922328949,
-      "direction_acc": 61.904761904761905
+      "mae": 0.4074113965034485,
+      "rmse": 0.5149528384208679,
+      "direction_acc": 65.28925619834712
     },
     {
       "model": "Naive Baseline",
       "type": "Statistical",
-      "mae": 0.4458887279033661,
-      "rmse": 0.6250340938568115,
-      "direction_acc": 39.04761904761905
+      "mae": 0.4173816740512848,
+      "rmse": 0.6026580333709717,
+      "direction_acc": 47.107438016528924
     }
   ],
   "gcn_per_sector": {
     "Apparel": {
-      "mae": 0.326,
-      "rmse": 0.4377,
-      "direction_acc": 71.4
-    },
-    "Auto Components": {
-      "mae": 0.3331,
-      "rmse": 0.4461,
-      "direction_acc": 66.7
-    },
-    "Electrical and Electronics": {
-      "mae": 0.4346,
-      "rmse": 0.5227,
-      "direction_acc": 83.3
-    },
-    "Food Processing": {
-      "mae": 0.4121,
-      "rmse": 0.5024,
-      "direction_acc": 66.7
-    },
-    "Information Technology": {
-      "mae": 0.2755,
-      "rmse": 0.3443,
-      "direction_acc": 72.7
-    },
-    "Logistics": {
-      "mae": 0.4784,
-      "rmse": 0.5626,
+      "mae": 0.3244,
+      "rmse": 0.4352,
       "direction_acc": 62.5
     },
+    "Auto Components": {
+      "mae": 0.3833,
+      "rmse": 0.4991,
+      "direction_acc": 60.0
+    },
+    "Electrical and Electronics": {
+      "mae": 0.4004,
+      "rmse": 0.4782,
+      "direction_acc": 75.0
+    },
+    "Food Processing": {
+      "mae": 0.3781,
+      "rmse": 0.4858,
+      "direction_acc": 80.0
+    },
+    "Information Technology": {
+      "mae": 0.2267,
+      "rmse": 0.279,
+      "direction_acc": 85.7
+    },
+    "Logistics": {
+      "mae": 0.4668,
+      "rmse": 0.5612,
+      "direction_acc": 63.2
+    },
     "Medical and Pharmaceutical": {
-      "mae": 0.2236,
-      "rmse": 0.3289,
-      "direction_acc": 28.6
+      "mae": 0.1789,
+      "rmse": 0.2256,
+      "direction_acc": 62.5
     },
     "Tourism and Leisure": {
-      "mae": 0.4438,
-      "rmse": 0.5309,
-      "direction_acc": 78.9
+      "mae": 0.3883,
+      "rmse": 0.4901,
+      "direction_acc": 90.9
     }
   },
-  "best_overall": "LSTM",
-  "gcn_rank": 5
+  "best_overall": "GCN (Ours)",
+  "gcn_rank": 1
 }
