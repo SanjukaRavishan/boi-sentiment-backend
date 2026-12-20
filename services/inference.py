@@ -8,8 +8,11 @@ from db.database import get_collection
 
 load_dotenv()
 
-API_KEY = os.getenv("TWITTERAPI_IO_KEY")
-BASE_URL = "https://api.twitterapi.io/twitter"
+# Set BLIPBIRD_API_KEY to opt into paid timeline reads by handle.
+BLIPBIRD_KEY = os.getenv("BLIPBIRD_API_KEY", "").strip()
+API_KEY = BLIPBIRD_KEY or os.getenv("TWITTERAPI_IO_KEY")
+PROVIDER = "api.blipbird.com" if BLIPBIRD_KEY else "api.twitterapi.io"
+BASE_URL = f"https://{PROVIDER}/twitter"
 
 TWITTER_ACCOUNTS = ["Economynext", "MarketNewsLK", "NewsWireLK"]
 
@@ -45,7 +48,7 @@ def api_request_with_retry(url, headers, params, max_retries=3):
         if attempt > 0:
             print(f"    Retrying... (attempt {attempt + 1})")
         time.sleep(6)
-        resp = requests.get(url, headers=headers, params=params)
+        resp = requests.get(url, headers=headers, params=params, timeout=30, allow_redirects=False)
         if resp.status_code == 429:
             print(f"    ⚠️ Rate limited - waiting 10 seconds...")
             time.sleep(10)
@@ -78,24 +81,40 @@ def get_user_id(username):
 
 def fetch_tweets_for_account(username, last_id=None):
     """Fetch tweets for one account."""
-    user_id = get_user_id(username)
-    if not user_id:
-        return [], None
+    if BLIPBIRD_KEY:
+        # One timeline page per account, without a separate paid user lookup.
+        params = {"userName": username}
+    else:
+        user_id = get_user_id(username)
+        if not user_id:
+            return [], None
+        params = {"userId": user_id}
 
     print(f"    Fetching tweets...")
     headers = {"X-API-Key": API_KEY}
-    resp = api_request_with_retry(f"{BASE_URL}/user/last_tweets", headers, {"userId": user_id})
+    resp = api_request_with_retry(f"{BASE_URL}/user/last_tweets", headers, params)
 
     if resp.status_code != 200:
         print(f"    twitter Fetched : {resp.status_code}")
         return [], None
 
-    tweets = resp.json().get("data", {}).get("tweets", [])
+    payload = resp.json()
+    if not isinstance(payload, dict) or not isinstance(payload.get("data"), dict):
+        raise ValueError("Invalid timeline response")
+    tweets = payload["data"].get("tweets")
+    if payload.get("status") == "error" or not isinstance(tweets, list):
+        print(f"    Timeline unavailable for @{username} on {PROVIDER}")
+        return [], None
+    if not all(isinstance(t, dict) and str(t.get("id")).isdigit() for t in tweets):
+        raise ValueError("Invalid tweet ID")
     print(f"    API returned {len(tweets)} total tweets")
 
     if last_id:
         original_count = len(tweets)
-        tweets = [t for t in tweets if t.get("id") and str(t["id"]) > str(last_id)]
+        tweets = [
+            t for t in tweets
+            if int(t["id"]) > int(last_id)
+        ]
         print(f"    After filtering: {len(tweets)} new (was {original_count})")
 
     tweets = tweets[:TWEET_FETCH_LIMIT]
@@ -104,13 +123,13 @@ def fetch_tweets_for_account(username, last_id=None):
 
 
 def fetch_and_store_tweets():
-    """Fetch tweets from all accounts using twitterapi.io."""
+    """Fetch tweets from all accounts using the selected provider."""
     print("\n" + "="*50)
-    print("TWITTER FETCH (via twitterapi.io)")
+    print(f"TWITTER FETCH (via {PROVIDER})")
     print("="*50)
 
     if not API_KEY:
-        print("⚠️ TWITTERAPI_IO_KEY not set - skipping")
+        print("⚠️ Neither BLIPBIRD_API_KEY nor TWITTERAPI_IO_KEY set - skipping")
         return 0
 
     print(f"Max {TWEET_FETCH_LIMIT} tweets per account\n")
@@ -126,7 +145,11 @@ def fetch_and_store_tweets():
         if last_id:
             print(f"    Last ID: {last_id}")
 
-        tweets, newest_id = fetch_tweets_for_account(username, last_id)
+        try:
+            tweets, newest_id = fetch_tweets_for_account(username, last_id)
+        except (requests.exceptions.RequestException, ValueError):
+            print(f"    Could not read @{username} on {PROVIDER}")
+            continue
 
         if not tweets:
             print(f"    No new tweets")
